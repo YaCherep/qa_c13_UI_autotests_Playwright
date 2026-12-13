@@ -31,24 +31,3 @@ def pytest_runtest_makereport(item, call):
     rep = outcome.get_result()
     setattr(item, "rep_" + rep.when, rep)
 
-def go_to_page(page):
-    page.goto("https://qa-scooter.praktikum-services.ru/order")
-
-def fill_personal_data(page, name="Иван", last_name="Иванов"):
-    page.get_by_role("textbox", name="Имя").fill(name)
-    page.get_by_role("textbox", name="Фамилия").fill(last_name)
-
-def fill_address(page, address="Москва, Победы, 34"):
-    page.get_by_placeholder("Адрес: куда привезти заказ").fill(address)
-
-def fill_metro_station(page):
-    metro_input = page.get_by_placeholder("* Станция метро")
-    metro_input.click()
-    metro_input.fill("Сокольники")
-    page.locator(".select-search__select").get_by_text("Сокольники").click()
-
-def fill_phone(page, phone="+79136773189"):
-    page.get_by_placeholder("Телефон: на него позвонит курьер").fill(phone)
-
-def submit_form(page):
-    page.get_by_role("button", name="Далее").click() 
