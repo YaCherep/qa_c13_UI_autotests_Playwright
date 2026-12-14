@@ -27,6 +27,25 @@ class OrderFormHelper:
     def submit_form(self):
         self.page.get_by_role("button", name="Далее").click() 
 
+    def place_successful_order(self):
+        self.go_to_page()
+        self.page.get_by_role("button", name="да все привыкли").click()
+        self.fill_personal_data()
+        self.fill_address()
+        self.fill_metro_station()
+        self.fill_phone()
+        self.submit_form()
+        expect(self.page.get_by_text("Про аренду")).to_be_visible()
+
+        date_input = self.page.get_by_placeholder("* Когда привезти самокат")
+        date_input.fill("16.12.2026")
+        date_input.press("Enter")
+        self.page.locator(".Dropdown-placeholder").click()
+        self.page.get_by_role("option", name="сутки").click()
+        self.page.get_by_role("checkbox", name="чёрный жемчуг").click()
+        self.page.get_by_role("button", name="Заказать").nth(1).click()
+        self.page.get_by_role("button", name="Да", exact=True).click()
+
     def submit_with_empty_name(self, last_name="Иванов", address="Москва, Победы, 34", phone="+79136773189"):
         self.go_to_page()
         self.fill_personal_data(name="", last_name=last_name) 
@@ -46,24 +65,8 @@ class OrderFormHelper:
 
 def test_successful_order(page):
     helper = OrderFormHelper(page)
-    helper.go_to_page()
-    page.get_by_role("button", name="да все привыкли").click()
-    helper.fill_personal_data()
-    helper.fill_address()
-    helper.fill_metro_station()
-    helper.fill_phone()
-    helper.submit_form()
-    
-    expect(page.get_by_text("Про аренду")).to_be_visible()
-
-    date_input = page.get_by_placeholder("* Когда привезти самокат")
-    date_input.fill("16.12.2026")
-    date_input.press("Enter")
-    page.locator(".Dropdown-placeholder").click()
-    page.get_by_role("option", name="сутки").click()
-    page.get_by_role("checkbox", name="чёрный жемчуг").click() 
-    page.get_by_role("button", name="Заказать").nth(1).click()
-    page.get_by_role("button", name="Да", exact=True).click()
+    helper.place_successful_order()
+    expect(page.get_by_role("text", name="Заказ оформлен")).to_be_visible() 
 
 
     
