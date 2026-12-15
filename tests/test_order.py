@@ -66,7 +66,7 @@ class OrderFormHelper:
 def test_successful_order(page):
     helper = OrderFormHelper(page)
     helper.place_successful_order()
-    expect(page.get_by_role("text", name="Заказ оформлен")).to_be_visible() 
+    expect(page.get_by_text("Заказ оформлен")).to_be_visible() 
 
 
     

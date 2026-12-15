@@ -6,7 +6,7 @@ from playwright.sync_api import Page
 @pytest.fixture
 def browser():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True) 
+        browser = p.firefox.launch(headless=True) 
         yield browser
         browser.close()
 
